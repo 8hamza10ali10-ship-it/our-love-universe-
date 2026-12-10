@@ -164,7 +164,7 @@ loginButton.addEventListener("click", async () => {
     const { error } = await db.auth.signInWithOAuth({
         provider: "google",
         options: {
-            redirectTo: window.location.origin
+           redirectTo: window.location.origin + "/our-love-universe-/"
         }
     });
 
