@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09070d">
+    <title>OUR LOVE UNIVERSE</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <div id="welcome-screen" class="welcome-screen">
+        <div class="stars"></div>
+        <div class="welcome-content">
+            <span class="welcome-label">A UNIVERSE MADE FOR TWO</span>
+            <h1>OUR LOVE<br><span>UNIVERSE</span></h1>
+            <p>Every moment has a place in our universe.</p>
+            <button id="enter-universe" class="primary-button">
+                ENTER OUR UNIVERSE <span>✦</span>
+            </button>
+        </div>
+    </div>
+
+    <main id="universe-app" class="universe-app" style="display:none">
+
+        <header class="navbar">
+            <a href="#" class="logo" data-page="home">
+                <span>✦</span> OUR UNIVERSE
+            </a>
+
+            <button id="menu-toggle" class="menu-toggle" aria-label="Open menu">☰</button>
+
+            <nav class="nav-links" id="main-navigation">
+                <button data-page="home">Home</button>
+                <button data-page="songs">Our Songs</button>
+                <button data-page="moments">Special Moments</button>
+                <button data-page="story">Our Story</button>
+                <button data-page="control" id="control-nav">Control Room</button>
+            </nav>
+        </header>
+
+        <!-- HOME -->
+        <section class="page active" id="page-home">
+
+            <div class="hero">
+                <div class="hero-glow"></div>
+                <span class="eyebrow">WELCOME TO OUR LITTLE WORLD</span>
+
+                <h1>
+                    OUR LOVE
+                    <span>UNIVERSE</span>
+                </h1>
+
+                <p>
+                    Two souls. One universe.
+                    Countless memories waiting to be written.
+                </p>
+
+                <button class="primary-button" data-page="story">
+                    EXPLORE OUR UNIVERSE
+                </button>
+            </div>
+
+            <div class="counter-container home-counter">
+                <div class="counter-decoration">✦</div>
+                <p class="counter-caption">TIME WE HAVE SHARED</p>
+
+                <div class="counter-grid">
+                    <div class="counter-box">
+                        <strong id="counter-days">0</strong>
+                        <span>Days</span>
+                    </div>
+                    <div class="counter-box">
+                        <strong id="counter-hours">0</strong>
+                        <span>Hours</span>
+                    </div>
+                    <div class="counter-box">
+                        <strong id="counter-minutes">0</strong>
+                        <span>Minutes</span>
+                    </div>
+                    <div class="counter-box">
+                        <strong id="counter-seconds">0</strong>
+                        <span>Seconds</span>
+                    </div>
+                </div>
+
+                <p class="counter-footer">And our story keeps going...</p>
+            </div>
+
+            <div class="home-section">
+                <div class="section-heading">
+                    <span>DISCOVER</span>
+                    <h2>Our Little Universe</h2>
+                    <p>Every corner holds a piece of our story.</p>
+                </div>
+
+                <div class="dashboard-grid">
+
+                    <button class="dashboard-card songs-card" data-page="songs">
+                        <span class="card-icon">♫</span>
+                        <span class="card-number">01</span>
+                        <h3>Songs We Shared</h3>
+                        <p>Music that carries our memories.</p>
+                        <span class="card-arrow">EXPLORE ↗</span>
+                    </button>
+
+                    <button class="dashboard-card moments-card" data-page="moments">
+                        <span class="card-icon">✧</span>
+                        <span class="card-number">02</span>
+                        <h3>Special Moments</h3>
+                        <p>Little moments worth keeping forever.</p>
+                        <span class="card-arrow">EXPLORE ↗</span>
+                    </button>
+
+                    <button class="dashboard-card story-card" data-page="story">
+                        <span class="card-icon">⌁</span>
+                        <span class="card-number">03</span>
+                        <h3>Our Story</h3>
+                        <p>Our everyday memories, together.</p>
+                        <span class="card-arrow">EXPLORE ↗</span>
+                    </button>
+
+                    <button class="dashboard-card control-card" data-page="control" id="home-control-card">
+                        <span class="card-icon">⚙</span>
+                        <span class="card-number">04</span>
+                        <h3>Control Room</h3>
+                        <p>Manage our universe.</p>
+                        <span class="card-arrow">EXPLORE ↗</span>
+                    </button>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SONGS -->
+        <section class="page inner-page" id="page-songs">
+            <div class="page-heading">
+                <span>OUR SOUNDTRACK</span>
+                <h1>Songs We Shared</h1>
+                <p>Every song has a story. Every message has a feeling.</p>
+            </div>
+
+            <div id="songs-container" class="songs-list"></div>
+            <button class="back-home" data-page="home">← BACK TO HOME</button>
+        </section>
+
+        <!-- MOMENTS -->
+        <section class="page inner-page" id="page-moments">
+            <div class="page-heading">
+                <span>MEMORIES THAT MATTER</span>
+                <h1>Our Special Moments</h1>
+                <p>Some moments deserve their own place in the universe.</p>
+            </div>
+
+            <div id="moments-container" class="moments-list"></div>
+            <button class="back-home" data-page="home">← BACK TO HOME</button>
+        </section>
+
+        <!-- STORY -->
+        <section class="page inner-page" id="page-story">
+            <div class="page-heading">
+                <span>DAY BY DAY</span>
+                <h1>Our Story</h1>
+                <p>A collection of the little things that make us us.</p>
+            </div>
+
+            <div id="story-archive" class="story-list"></div>
+            <button class="back-home" data-page="home">← BACK TO HOME</button>
+        </section>
+
+        <!-- CONTROL ROOM -->
+        <section class="page inner-page" id="page-control">
+            <div class="page-heading">
+                <span>PRIVATE ACCESS</span>
+                <h1>Control Room</h1>
+                <p>Our universe. Our memories. Our space.</p>
+            </div>
+
+            <div class="control-panel">
+                <div class="control-panel-header">
+                    <span class="online-indicator"></span>
+                    <span>UNIVERSE MANAGEMENT</span>
+                </div>
+                <div id="control-content" class="control-content"></div>
+            </div>
+
+            <button class="back-home" data-page="home">← BACK TO HOME</button>
+        </section>
+
+        <footer>
+            <span>✦</span>
+            <p>OUR LOVE UNIVERSE</p>
+            <small>Made of moments, memories and meaning.</small>
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./script.js"></script>
+
+</body>
+</html>
