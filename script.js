@@ -164,7 +164,7 @@ loginButton.addEventListener("click", async () => {
     const { error } = await db.auth.signInWithOAuth({
         provider: "google",
         options: {
-           redirectTo: window.location.origin + "/our-love-universe-/"
+            redirectTo: window.location.origin + "/our-love-universe-/"
         }
     });
 
@@ -1322,7 +1322,7 @@ function renderStoryForm(area) {
     const messageInput = document.createElement("textarea");
     messageInput.placeholder = "اكتبوا رسالة اليوم...";
 
-    const submit = createElement("button", "control-button", "حفظ ذكريات اليوم");
+    const submit = createElement("button", "control-button", "نشر ذكريات اليوم");
     submit.type = "submit";
 
     const feedback = createFeedback();
@@ -1380,7 +1380,7 @@ function renderStoryForm(area) {
         }
 
         submit.disabled = true;
-        showFeedback(feedback, "جاري حفظ ذكريات اليوم...");
+        showFeedback(feedback, "جاري نشر ذكريات اليوم...");
 
         const uploadedPaths = [];
         const insertedIds = [];
@@ -1433,8 +1433,6 @@ function renderStoryForm(area) {
                     slot_number: entry.slot_number,
                     storage_path: path,
                     message_text: entry.message_text || null,
-                   // is_published: false,
-                   // published_at: null
                     is_published: true,
                     published_at: new Date().toISOString()
                 };
@@ -1449,17 +1447,12 @@ function renderStoryForm(area) {
                 insertedIds.push(data.id);
             }
 
-         //   showFeedback(
-           //     feedback,
-             //   "اتحفظت ذكريات اليوم كمسودة، وهتظهر في الأرشيف بعد النشر ❤️"
             showFeedback(feedback, "اتنشرت ذكريات اليوم بنجاح ❤️");
-form.reset();
-dateInput.value = localToday;
-await loadStoryArchive();
-            );
 
             form.reset();
             dateInput.value = localToday;
+
+            await loadStoryArchive();
 
         } catch (error) {
             console.error(error);
@@ -1476,7 +1469,7 @@ await loadStoryArchive();
 
             showFeedback(
                 feedback,
-                "حصل خطأ أثناء الحفظ: " + error.message,
+                "حصل خطأ أثناء النشر: " + error.message,
                 true
             );
 
