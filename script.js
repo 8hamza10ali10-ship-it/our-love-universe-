@@ -1433,8 +1433,10 @@ function renderStoryForm(area) {
                     slot_number: entry.slot_number,
                     storage_path: path,
                     message_text: entry.message_text || null,
-                    is_published: false,
-                    published_at: null
+                   // is_published: false,
+                   // published_at: null
+                    is_published: true,
+                    published_at: new Date().toISOString()
                 };
 
                 const { data, error: insertError } = await db
@@ -1447,9 +1449,13 @@ function renderStoryForm(area) {
                 insertedIds.push(data.id);
             }
 
-            showFeedback(
-                feedback,
-                "اتحفظت ذكريات اليوم كمسودة، وهتظهر في الأرشيف بعد النشر ❤️"
+         //   showFeedback(
+           //     feedback,
+             //   "اتحفظت ذكريات اليوم كمسودة، وهتظهر في الأرشيف بعد النشر ❤️"
+            showFeedback(feedback, "اتنشرت ذكريات اليوم بنجاح ❤️");
+form.reset();
+dateInput.value = localToday;
+await loadStoryArchive();
             );
 
             form.reset();
